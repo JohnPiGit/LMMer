@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>llmer Test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    .hidden { display: none !important; }
+
+    /* Minimal styling for llmer components */
+    .llmer-config { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; padding: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; }
+    .chat-history { display: flex; flex-direction: column; gap: 0.75rem; max-height: 400px; overflow-y: auto; margin-bottom: 0.75rem; }
+    .chat-msg { padding: 0.6rem 0.8rem; border-radius: 6px; }
+    .chat-msg.user { background: #e0f2fe; align-self: flex-end; }
+    .chat-msg.assistant { background: #f1f5f9; }
+    .submission-controls { display: flex; gap: 0.5rem; }
+    .submission-controls input { flex: 1; padding: 0.5rem; }
+    .thinking-block { font-size: 0.85em; color: #475569; margin-bottom: 0.5rem; white-space: pre-wrap; }
+    #toast { position: fixed; bottom: 1rem; right: 1rem; background: #1e293b; color: #fff; padding: 0.5rem 0.9rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div id="config-mount"></div>
+  <div id="chat-mount"></div>
+  <div id="toast" class="hidden"></div>
+
+  <!-- Optional: Markdown + sanitization -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script> -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script> -->
+  <script src="llmer.js"></script>
+  <script>
+    const STORAGE_KEY = 'llmer_test_config';
+    const savedConfig = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    // 1. Mount the config box (persists non-secret settings to localStorage)
+    const configUI = llmer.createConfigDiv(savedConfig, (publicConfig) => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(publicConfig));
+    });
+    document.getElementById('config-mount').appendChild(configUI.el);
+
+    // 2. Mount a submission / chat box with an empty system prompt ""
+    const chatBox = llmer.createSubmissionDiv('', {
+      placeholder: 'Ask anything...',
+    });
+    document.getElementById('chat-mount').appendChild(chatBox.el);
+  </script>
+</body>
+</html>
